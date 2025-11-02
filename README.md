@@ -75,17 +75,26 @@ If the app isn’t installed, a toast message notifies the user.
 
 FaceApp (External Project) ***********
 
+🧠 Face Recognition App (Desktop)
 
-faceapp-desktop/
-│
-├── dist/
-│   └── faceapp.exe
-├── project_images/
-├── data/
-├── face_recognition.py
-├── student.py
-├── train.py
-├── attendance.py
-├── developer.py
-├── help.py
-└── main.py   # Entry point (Face_Recognition_System)
+This standalone desktop GUI application is built using Python and Tkinter.
+
+Key Features
+
+👨‍🎓 Student Management
+🧠 Real-time Face Recognition
+🗓️ Attendance Logging
+🧰 Training Data Creation
+🧑‍💻 Developer Info and Help
+🖼️ Dynamic Clock and UI Layout
+🧾 Persistent Data Storage
+
+The main app window (Face_Recognition_System) provides a menu with buttons for:
+
+Student Details
+Face Detection
+Attendance
+Help
+Train Data
+Developer
+Exit
