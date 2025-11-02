@@ -1,0 +1,759 @@
+Nodemailer is a popular Node.js module used for sending emails from web applications.
+
+Bcrypt is a password-hashing function designed to securely store passwords by converting them into an unreadable hash. It's a popular choice in web development for protecting user credentials and preventing attackers from easily accessing passwords, even if they breach a database. Bcrypt uses a unique salt for each password and is designed to be computationally expensive, making it resistant to brute-force attacks. 
+
+
+Cookie-Parser :
+
+ MERN Auth Project Mein Iska Role
+Jab user login karta hai:
+
+✅ Server JWT token create karta hai.
+
+✅ Token ko cookie mein set karta hai:
+
+res.cookie("token", jwtToken, {
+  httpOnly: true,
+  secure: true,
+  sameSite: "Strict",
+});
+✅ Jab user dobara request karega (e.g. /dashboard), token cookie ke saath aayega.
+
+✅ cookie-parser middleware us token ko read karega:
+const token = req.cookies.token;
+✅ Server token ko verify karega:
+
+const decoded = jwt.verify(token, secretKey);
+✅ Agar valid hai, user ko allow karega.
+
+
+
+JWT :
+
+JWT ek encrypted token hota hai jo user ki identity store karta hai. Jab user login karta hai, to server JWT create karta hai aur client ko bhej deta hai.
+
+Yeh token future requests mein proof ke liye use hota hai ki user authenticated hai.
+
+Header, Payload, Signature
+
+🔑 Feature	           ✔️ Benefit
+Authentication	          JWT se pata chalta hai ki user kaun hai
+Stateless	              Server pe session store nahi karna padta
+Secure	                  Token tamper-proof hota hai
+Fast	                  Simple token check, no DB call required for every route
+
+
+Difference between .cjs(common javascript - Traditional method(require/ module.exports)) and .mjs(module javascript - ES modules) files.
+
+Default type is CommonJs if not specified so to use module type we have to specify it in package.json file
+
+
+
+Flow:
+
+🧑‍💻 React login request karta hai
+
+🔐 Server JWT token banata hai aur cookie mein set karta hai
+
+🌐 Browser cookie automatically store karta hai
+
+📦 Jab bhi React se koi aur request hoti hai, browser JWT cookie ke sath request bhejta hai
+
+🛡️ Server token verify karta hai, aur agar valid hai to request allow karta hai
+
+
+
+
+difference between JWT and session based authentication:
+
+
+
+Command	What it runs	Used for
+npm start	            node server.js	Production / Manual run
+npm run server	        nodemon server.js	Development (auto-restart on changes)
+
+
+Mongoose ek ODM (Object Data Modeling) tool hai jo Node.js mein MongoDB ko use karna asaan bana deta hai.
+
+
+Difference between userSchema and model:
+
+Schema ek "blueprint" ya "design" hota hai jo define karta hai:
+Database mein kaunse fields honge (e.g., name, email, password),
+Unka data type kya hoga (String, Number, Boolean, etc),
+Aur unpe kaunse rules/validation lagenge (required, unique, default, etc).
+
+
+Model is the actual usable object jiska use karke tum database se data create, read, update, delete (CRUD) kar sakti ho.
+So,Schema sirf structure batata hai, Model us schema ko MongoDB collection se jodta hai.
+
+
+Difference between MongoDB and Mongoose:
+
+
+ MongoDB:
+Ye ek NoSQL database hai.
+Isme tum direct data store kar sakte ho (jaise JSON format mein).
+Koi rules ya structure follow karna zaroori nahi hota.
+🧠 Example:
+Socho ek khaali box hai — tum kuch bhi daal sakte ho, chahe books ho ya clothes. Koi rok nahi.
+
+ Mongoose:
+Ye ek Node.js library hai.
+Ye MongoDB ke saath kaam karne ko easy aur organized banata hai.
+Tumhe schema (rules) define karne deta hai — jaise kis field ka type kya hoga, required hoga ya nahi, etc.
+
+🧠 Example:
+Ek organized box jisme alag-alag compartments hain — ek side sirf books ke liye, ek side clothes ke liye. Sab kuch properly arrange hota hai.
+
+
+
+Controller Function kis kaam aata hai?
+1️⃣ User ka data receive karta hai
+Jab frontend se user form submit karta hai (jaise name, email, password), to controller woh data backend mein receive karta hai.
+
+2️⃣ Data ko check karta hai (validation)
+Controller dekhta hai ke:
+
+Sab fields mile hain ya nahi (name, email, etc.)
+
+Email already use to nahi ho raha
+
+Password empty to nahi hai
+
+3️⃣ Database ke saath kaam karta hai
+Agar sab sahi ho, to controller user ko MongoDB mein save karta hai.
+
+4️⃣ Frontend ko response bhejta hai
+Kaam hone ke baad controller batata hai:
+
+Success: "User created"
+
+Ya error: "User already exists" ya "Server error"
+
+5️⃣ Code ko clean aur separate banata hai
+Sab logic (like checking, saving, responding) ko ek jagah rakhta hai — isse code organized rehta hai.
+
+
+
+Notes: 
+
+
+### ⚠️ First, Cookies kya hoti hain?
+
+* Cookie ek **chhota data packet** hota hai jo browser store karta hai (client-side).
+* Usme tum **session token, JWT, user preferences** wagaira store kar sakti ho.
+* Cookie browser backend ko **automatically send** karta hai jab bhi request jaati hai.
+
+---
+
+## ✅ Now the Attributes (Deep Explanation):
+
+---
+
+### 1. **`httpOnly: true`**
+
+> **Matlab:** Cookie **JavaScript se access nahi** ki ja sakti — sirf **browser + server ke beech** kaam karegi.
+
+### 🔐 Example Use Case:
+
+```js
+document.cookie // ❌ You will not see httpOnly cookies here
+```
+
+### 🧠 Kyun zaroori?
+
+* Socho koi hacker tumhare frontend JS me `XSS attack` kare — wo JS likh ke cookie churana chahe.
+* Agar cookie `httpOnly` hai, to wo JS se **read nahi ho sakti** — tumhara JWT **safe** rahega.
+
+### 💬 Tumhara doubt:
+
+> "JavaScript toh language hai aur httpOnly toh cookie ka flag, toh JavaScript access kaise kar sakta hai?"
+
+✅ Correct thought!
+
+* JavaScript normally `document.cookie` se browser ki cookies padh sakta hai.
+* Lekin agar cookie `httpOnly` hai, toh browser usse JS ke liye **hide** kar deta hai. Sirf HTTP requests me hi jaata hai.
+
+---
+
+### 2. **`secure: true`**
+
+> **Matlab:** Cookie sirf tab bheji jaayegi jab connection **HTTPS** ho (encrypted & secure).
+
+### ⚠️ Warning:
+
+* Agar tum `secure: true` lagati ho production me, lekin **local server HTTP** pe hai, to cookie browser me **set hi nahi hoti**.
+
+---
+
+### 3. **`sameSite`**
+
+
+```
+
+* **`strict`** → Cookie sirf tab bheji jaayegi jab request **same origin** se ho.
+* **`none`** → Cookie cross-site request ke sath bhi ja sakti hai — **but** `secure: true` bhi lagana padega.
+* **`lax`** → Medium level — kuch cross-site requests allowed hain (like GET), lekin POST nahi.
+
+### 🔐 Kyun important?
+
+* Ye attribute mainly **CSRF attack** se protect karta hai.
+* Strict mode: Cookie tabhi bheji jaati hai jab same origin ho (example.com → example.com).
+
+---
+
+### 4. **`maxAge`**
+
+> **Cookie kab tak valid rahegi?**
+
+* 7 days = `7 * 24 * 60 * 60 * 1000` milliseconds
+
+
+
+* Is time ke baad cookie automatically **expire** ho jaayegi (user logout samjha jaayega).
+
+---
+
+---
+
+## 🌍 `process.env.NODE_ENV === "production"` kyu check karte hain?
+
+### ✅ Code:
+
+```js
+secure: process.env.NODE_ENV === "production",
+sameSite: process.env.NODE_ENV === "production" ? "none" : "strict"
+```
+
+### 🔍 Iska matlab?
+
+* **Production = true** hota hai jab app **live deploy** hoti hai (e.g., Render, Vercel, Railway, etc.)
+* **Development = false** hota hai jab tum localhost pe run kar rahi ho.
+
+### ⚠️ Kyun zaroori?
+
+Agar tum local development me `secure: true` lagao, to cookie **set hi nahi hoti** because **localhost HTTPS nahi hota**.
+
+### 🧠 Example:
+
+| Environment             | `secure` | `sameSite` |
+| ----------------------- | -------- | ---------- |
+| Development (localhost) | `false`  | `"strict"` |
+| Production (live)       | `true`   | `"none"`   |
+
+### 🔐 `sameSite: "none"` production me kyu?
+
+* Agar frontend aur backend **alag domains** pe hain (e.g., `frontend.com`, `api.frontend.com`), to `sameSite: "none"` lagana padta hai tabhi cookie cross-origin requests me jayegi.
+
+---
+
+## 🔁 Overall Cookie Flow Summary:
+
+1. ✅ Server ne JWT token banaya.
+2. ✅ Us token ko `res.cookie()` ke through client ko diya.
+3. ✅ Token `httpOnly` + `secure` + `sameSite` ke sath set hua.
+4. ✅ Ab har request me browser automatically cookie ke sath token bhej dega.
+5. ✅ Server token verify karega, aur request allow karega ya deny.
+
+
+
+Bahut achha sawal hai! Tumhara doubt bilkul genuine hai — `process.env.NODE_ENV === "production"` ko check karna **har real-world MERN app** me hota hai. Chalo isko **zero se lekar clear concept tak** samajhte hain. 🔍
+
+---
+
+## 🧠 1. `process.env.NODE_ENV` kya hota hai?
+
+### ✅ Meaning:
+
+* `NODE_ENV` ek **environment variable** hai jo batata hai:
+  👉 **App kis mode me chal rahi hai?**
+
+  * Development (local test kar rahe ho)
+  * Production (live user use kar rahe hain)
+
+---
+
+### 🔧 Common values:
+
+| `NODE_ENV` value | Meaning                                                |
+| ---------------- | ------------------------------------------------------ |
+| `development`    | Tum apne local system pe code run kar rahe ho          |
+| `production`     | App live server (e.g. Vercel, Render) pe chal rahi hai |
+| `test`           | Testing environment (optional)                         |
+
+---
+
+## 💡 2. `process.env.NODE_ENV === "production"` kyu check karte hain?
+
+### ✅ Purpose:
+
+> Kuch features (like cookie security) sirf **production me kaam karte hain**, aur development me problem create karte hain.
+
+---
+
+### 🔐 Real-life Cookie Example:
+
+```js
+res.cookie("token", token, {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+});
+```
+
+---
+
+## 🔍 Chalo Difference Samajhte Hain (Development vs Production)
+
+| Feature            | Development (`localhost`)                 | Production (`live server`)                     |
+| ------------------ | ----------------------------------------- | ---------------------------------------------- |
+| `secure: false`    | ✅ Cookie HTTP (localhost) pe bhi chale    | ❌ Secure flag HTTPS pe chahiye                 |
+| `sameSite: strict` | ✅ Sirf same origin requests allowed       | ❌ Cross-origin requests fail ho sakti hain     |
+| `secure: true`     | ❌ Cookie nahi set hoti on HTTP            | ✅ Cookie only sent over HTTPS                  |
+| `sameSite: none`   | ❌ Error: Must be used with `secure: true` | ✅ Allows frontend/backend on different domains |
+
+---
+
+### 💥 Agar tumne galat config kiya:
+
+#### Development me:
+
+```js
+secure: true
+sameSite: "none"
+```
+
+🛑 Cookie set **nahi hogi**, aur tum kahogi:
+**"JWT cookie frontend pe aa hi nahi rahi!"**
+
+---
+
+### ✅ Isiliye Hum Karte Hain:
+
+```js
+secure: process.env.NODE_ENV === "production", // HTTPS sirf production me
+sameSite: process.env.NODE_ENV === "production" ? "none" : "strict", // Local me strict rakho
+```
+
+---
+
+## 🔧 3. `.env` file me kya likhte hain?
+
+### Development (Local)
+
+```env
+NODE_ENV=development
+```
+
+### Production (Live deploy)
+
+```env
+NODE_ENV=production
+```
+
+> ✅ **Note:** Jab tum app ko deploy karti ho (e.g., Render, Vercel, Railway), waha tumhe environment variable `NODE_ENV=production` **manually set** karna padta hai ya wo **automatically ho jata hai**.
+
+---
+
+## 🧠 Soch ke Dekho:
+
+### 💻 Localhost (tumhari machine):
+
+* Tum `http://localhost:3000` pe frontend chala rahi ho.
+* Tumhara backend `http://localhost:4000` pe chal raha hai.
+* Yaha HTTPS nahi hai, isiliye `secure: true` lagaya to cookie set nahi hogi.
+
+---
+
+### 🌐 Production (e.g. vercel, render):
+
+* Frontend: `https://myapp.vercel.app`
+* Backend: `https://api.myapp.onrender.com`
+* HTTPS available hai, to `secure: true` lag sakta hai.
+* Agar `sameSite: "strict"` lagaya to cookie backend pe nahi jaayegi (cross-origin fail).
+
+---
+
+
+---
+
+If I export a function with one name (like register), but import it using a different name (like registerUser), is that okay?
+
+You can absolutely do that using named exports with as during import.
+export const register  --->	import { register as registerUser } --->	router.post(..., registerUser)
+
+
+
+Confusion Points :
+
+
+> 🔍 **"Why do we use `user.password` instead of `userModel.password`?**
+> Jaise hum `userModel.findOne({ email })` karte hain?"
+
+Let’s clear this confusion **once and for all**, in **simple & clean language** 👇
+
+---
+
+## ✅ Short Answer:
+
+We use `user.password` because:
+
+> `userModel` is the **blueprint (model)**, not the **actual user data**.
+> `user` is the **actual user document** (object) fetched from MongoDB.
+
+---
+
+## 🔄 Step-by-Step Breakdown
+
+### 🧱 1. What is `userModel`?
+
+```js
+import userModel from "../models/userModel.js";
+```
+
+* This is your **Mongoose model** — a **template** of the collection (like a class).
+* You use this to **interact with MongoDB**:
+
+  * Create user
+  * Find user
+  * Update user
+  * Delete user
+
+So this line:
+
+```js
+const user = await userModel.findOne({ email });
+```
+
+Means:
+
+> "Find the first document in MongoDB where the `email` matches."
+
+---
+
+### 🧾 2. What is `user`?
+
+* It’s the **actual user object/document** returned from MongoDB.
+* It will look something like:
+
+```js
+{
+  _id: "9d8f9df...",
+  name: "Riya",
+  email: "riya@example.com",
+  password: "$2a$10$df8DFJKslkfjlj...", // hashed
+  isAccountVerified: false,
+  ...
+}
+```
+
+✅ Now you can access anything inside it like:
+
+* `user.name`
+* `user.email`
+* `user.password`
+
+---
+
+### 🧠 So your code becomes:
+
+```js
+const user = await userModel.findOne({ email }); // find from DB
+
+if (!user) {
+  return res.status(404).json({ message: "User not found" });
+}
+
+// 🟢 You now have access to user's password
+const isMatch = await bcrypt.compare(password, user.password);
+```
+
+Here:
+
+* `userModel.findOne()` returns one user **document**
+* `user.password` = that specific user's hashed password
+
+---
+
+### ❌ Why this is wrong:
+
+```js
+bcrypt.compare(password, userModel.password); // ❌
+```
+
+Because:
+
+* `userModel` is just a model definition, like a **class**.
+* It doesn't hold any user data.
+* It's like asking a blueprint: "What’s the color of the door?" — the blueprint can't tell, only the actual house (user document) can.
+
+---
+
+## ✅ Final Analogy:
+
+| Concept     | What it is                | Example in your code          |
+| ----------- | ------------------------- | ----------------------------- |
+| `userModel` | Mongoose model (template) | `userModel.findOne()`         |
+| `user`      | Actual data (document)    | `user.password`, `user.email` |
+
+---
+
+## 🧠 Interview Tip:
+
+> "We use `userModel` to query MongoDB, and it returns a `user` object that contains actual data like email and password. So to access the hashed password for login comparison, we use `user.password` — not from the model, but from the returned document."
+
+
+
+
+
+
+
+> 🔍 "Kya difference hai `app.get()` aur `app.use()` ke beech?"
+> Aur `req, res` ek mein directly use ho rahe hain, dusre mein ek **router file** import ho rahi hai — kyun?
+
+Let’s break it all down in **simple Hindi + real examples**. 👇
+
+---
+
+## 🧩 1. `app.get("/", (req, res) => {...})` kya karta hai?
+
+### ✅ This is a **direct route handler**
+
+```js
+app.get("/", (req, res) => {
+  res.send("API is running properly");
+});
+```
+
+* Jab koi user tumhari website ke root URL pe request bhejta hai:
+
+  * e.g. `http://localhost:4000/`
+* Tab ye function chalega, aur user ko response milega:
+  ➤ `"API is running properly"`
+
+---
+
+## 🔀 2. `app.use("/api/auth", authRouter)` kya karta hai?
+
+### ✅ This **mounts a group of routes** under a base path.
+
+```js
+import authRouter from "./routes/authRoutes.js";
+
+app.use("/api/auth", authRouter);
+```
+
+* Yaha tum keh rahi ho:
+  👉 **"authRouter ke andar jitne bhi routes hain, un sabko `/api/auth` ke base path par activate karo."**
+
+---
+
+### 🔧 authRouter file ke andar kuch aisa ho sakta hai:
+
+```js
+// routes/authRoutes.js
+import express from "express";
+const router = express.Router();
+
+router.post("/register", registerController);
+router.post("/login", loginController);
+
+export default router;
+```
+
+Toh ab jab koi request kare:
+
+| Request                   | Route call hoga              |
+| ------------------------- | ---------------------------- |
+| POST `/api/auth/register` | `registerController` chalega |
+| POST `/api/auth/login`    | `loginController` chalega    |
+
+> 🔁 Tumne `authRouter` ke andar sab logic modular form me likha hai, aur `app.use()` ke through unhe server me plug-in kiya hai.
+
+---
+
+## 🔄 Clear Comparison:
+
+| Feature     | `app.get("/")`                           | `app.use("/api/auth", authRouter)`              |
+| ----------- | ---------------------------------------- | ----------------------------------------------- |
+| Purpose     | Ek specific route ka handler             | Ek route group ko base path ke sath mount karna |
+| Used for    | Simple routes (like homepage, ping test) | Auth, user, post, etc. ke routes (modular)      |
+| Structure   | Direct function with `(req, res)`        | Uses external `router` file with many routes    |
+| Clean code? | ❌ Gets messy for many routes             | ✅ Clean and modular                             |
+
+---
+
+## 🧠 Real Life Analogy:
+
+* `app.get("/")` → Ek seedha gate, bas welcome board laga hua hai.
+* `app.use("/api/auth", authRouter)` → Ek pura building block jisme `register`, `login`, `logout` ke alag-alag rooms (routes) hain.
+
+---
+
+## 🧪 Bonus: Kaise kaam karta hai?
+
+Imagine this request:
+
+```http
+POST http://localhost:4000/api/auth/login
+```
+
+1. Express dekhta hai:
+
+   * `app.use("/api/auth", authRouter)` → ✅ Match!
+2. Control chala jaata hai `authRouter` file me.
+3. Waha dekhta hai `router.post("/login", loginController)` → ✅ Match!
+4. Finally, `loginController(req, res)` run hota hai.
+
+---
+
+## ✅ Interview Me Aise Bolna:
+
+> "`app.get()` is used to define individual routes directly, but for organized code, we use `express.Router()` in separate files and mount them using `app.use()`. It keeps the code modular, especially in larger apps with many routes like authentication or posts."
+
+
+Role of Nodemailer and SMTP protocol
+
+Nodemailer	Node.js package to send emails
+SMTP	    The actual protocol used to deliver emails
+
+🔁 Process:
+Step	Kya ho raha hai
+1️⃣	User "Forgot Password" form fill karta hai
+2️⃣	Tumhara backend Nodemailer ko bolta hai: “Bhai, ek email bhej do”
+3️⃣	Nodemailer apna bag uthata hai, aur SMTP server pe jata hai
+4️⃣	SMTP server (jaise Gmail, Outlook) email ko user ke inbox mein daal deta hai
+✅	User ko email mil jaata hai with reset link
+
+
+1. Using SMTP (with Nodemailer)
+Tum Nodemailer ko bolo: “Email bhejna hai Brevo ke SMTP se.”
+
+Nodemailer SMTP server se connect hota hai:
+
+Host: smtp-relay.brevo.com
+
+Port: usually 587
+
+Username: your Brevo login (email)
+
+Password: Brevo SMTP key (not your actual login password!)
+
+🔧 Kya hota hai:
+Nodemailer Brevo ke SMTP se email bhejta hai
+
+Brevo us email ko user ke inbox tak pahuchata hai
+
+
+2. Using Brevo API (without Nodemailer)
+Tum directly Brevo ki API ko request bhejte ho via fetch or axios
+
+You use API key (not SMTP) and send data like:
+
+Sender email
+
+Recipient email
+
+Subject
+
+HTML body
+
+🔧 Kya hota hai:
+Brevo ka API system tumhare request ko accept karta hai
+
+Email generate hota hai
+
+Brevo email deliver karta hai
+
+
+
+
+
+ **JWT (JSON Web Token)**, `process.env.JWT_SECRET`, aur `decoded` ke concept ko **real-life example ke saath** samjhte hain.
+
+---
+
+## 🔐 JWT ka Basic Concept:
+
+JWT (JSON Web Token) ek **signed token** hota hai jo usually login hone ke baad server user ko deta hai. Is token ke andar **user ki kuch information hoti hai** jaise user ka ID, role, etc.
+
+### ✅ Token 3 parts ka hota hai:
+
+```
+xxxxx.yyyyy.zzzzz
+```
+
+* **Header**: token ka type aur sign algorithm
+* **Payload**: user ki information (jaise id, name, email)
+* **Signature**: Ye verify karta hai ki token **kisi trusted source** se aaya hai.
+
+---
+
+## 🔐 process.env.JWT\_SECRET kya hai?
+
+Ye ek **secret key** hoti hai jo sirf server ke paas hoti hai. Iska use JWT token ko **sign karne aur verify karne** ke liye hota hai.
+
+Agar secret key match nahi karegi, toh JWT verify nahi hoga (matlab token invalid).
+
+---
+
+## 🔧 Example: Token kaise banta hai?
+
+```js
+import jwt from "jsonwebtoken";
+
+const token = jwt.sign(
+  { id: "user123", name: "Amit", role: "admin" },
+  "mysecretkey123",    // 👉 yeh hai secret (normally env file mein hoti hai)
+  { expiresIn: "1h" }  // 1 hour ke liye valid
+);
+
+console.log(token);
+```
+
+Output (ek JWT string hogi):
+
+```
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InVzZXIxMjMiLCJuYW1lIjoiQW1pdCIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTY5NzE2NTUyMywiZXhwIjoxNjk3MTY5MTIzfQ.ZHyDNtlNGmbqSHjW3J3PQ_rU5tdueJvdoj3JvUkgjRk
+```
+
+---
+
+## 🧠 Jab JWT verify hota hai:
+
+```js
+const decoded = jwt.verify(token, "mysecretkey123");
+console.log(decoded);
+```
+
+### Output (decoded object):
+
+```js
+{
+  id: 'user123',
+  name: 'Amit',
+  role: 'admin',
+  iat: 1697165523,
+  exp: 1697169123
+}
+```
+
+Yeh `decoded` object payload ka data hai — yaani token ke andar jo user info thi, woh wapas milti hai agar token valid hai.
+
+---
+
+## 🚨 Important:
+
+* `process.env.JWT_SECRET` isliye use hota hai taake secret key file ke andar na likhi ho, balki environment variable mein securely store ho.
+* Server jab token ko verify karta hai, woh check karta hai:
+
+  * Token tampered to nahi hai (signature sahi hai?)
+  * Token expire to nahi ho gaya?
+  * Token mein sahi data hai ya nahi?
+
+---
+
+## 💬 Interview mein kaise samjhaoge?
+
+> Jab hum user login karwate hain, toh ek JWT token banate hain jisme user ka ID aur kuch info hoti hai. Is token ko ek secret key se sign kiya jata hai jo `process.env.JWT_SECRET` mein hoti hai. Jab koi request aati hai, hum us token ko decode karke dekhte hain ki woh valid hai ya nahi. Agar valid hota hai, toh decoded object mein humein user ka ID aur info milta hai jise hum `req.user` mein store karte hain.
